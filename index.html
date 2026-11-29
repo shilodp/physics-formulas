@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Физика: формулы</title>
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--tx:#1d2330;--mut:#667085;--ac:#4f46e5;--ok:#16a34a;--no:#dc2626;--bd:#e0e3ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12141c;--card:#1c1f2b;--tx:#eceef5;--mut:#9aa1b5;--ac:#8b85ff;--bd:#2c3042}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12141c;--card:#1c1f2b;--tx:#eceef5;--mut:#9aa1b5;--ac:#8b85ff;--bd:#2c3042}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip,button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.stat{color:var(--mut);font-size:14px;display:flex;justify-content:space-between}
+#card{background:var(--card);border:1px solid var(--bd);border-radius:18px;min-height:260px;margin:14px 0;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.topic{font-size:13px;color:var(--ac);margin-bottom:10px}
+.big{font-size:26px;font-weight:600}
+.f{font-size:24px;font-family:"Cambria Math",Cambria,Georgia,serif;margin:4px 0}
+.leg{color:var(--mut);font-size:14px;margin-top:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>.nu{border-bottom:1.5px solid currentColor;padding:0 5px 2px}
+.fr>.de{padding:2px 5px 0}
+.sq{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap}
+.sq>.rs{flex:none;width:.8em;height:auto;align-self:stretch;overflow:visible;margin:.75px 1px 0 0}
+.rd{display:inline-block;border-top:1.5px solid currentColor;padding:.12em .3em 0 .12em}
+.f,.opt{line-height:1.9}
+sub,sup{line-height:0}
+.hint{color:var(--mut);font-size:14px}
+.act{display:flex;gap:10px}
+.act button{flex:1;padding:14px;border-radius:14px;font-weight:600;color:#fff;border:0}
+#no{background:var(--no)}#yes{background:var(--ok)}
+.act button:disabled{opacity:.4}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs a{flex:1;text-align:center;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);text-decoration:none;font-weight:600}
+.tabs a.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.tq{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;text-align:center;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;border-radius:14px;padding:12px 14px;margin:8px 0;font-size:20px;font-family:"Cambria Math",Cambria,Georgia,serif}
+.opt,.nx,.act button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.opt:focus{outline:none}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--no);border-color:var(--no);color:#fff}
+.nx{width:100%;padding:14px;border-radius:14px;background:var(--ac);color:#fff;border:0;font-weight:600;margin-top:6px}
+select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.wl{text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+</style></head><body><main>
+<h1>Физика: формулы</h1>
+<nav class="tabs"><a id="tab-cards" href="#cards">Карточки</a><a id="tab-test" href="#test">Тест</a></nav>
+<div class="row" id="topics"></div>
+<section id="pg-cards"><div class="row"><button class="chip" id="mode"></button><button class="chip" id="reset">Сбросить прогресс</button></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="stat"><span id="s1"></span><span id="s2"></span></div>
+<div id="card"></div>
+<div class="act"><button id="no" disabled>Ещё раз</button><button id="yes" disabled>Знаю</button></div>
+<p class="hint">Нажмите на карточку, чтобы перевернуть. Клавиши: пробел — перевернуть, ← ещё раз, → знаю.</p></section>
+<section id="pg-test" hidden>
+<div id="tsetup"><p class="hint">Выберите верный вариант из четырёх: формулу по названию или название по формуле. В вопросе дана левая часть формулы, а варианты показывают только правую. Неверные варианты берутся из этой же темы и из других. Темы выбираются кнопками выше.</p><div class="row"><label>Режим: <select id="tm"><option value="f">название → формула</option><option value="n">формула → название</option><option value="mix">вперемешку</option></select></label></div><div class="row"><label>Вопросов: <select id="tn"><option value="10">10</option><option value="20">20</option><option value="0">все</option></select></label><button class="chip on" id="tstart">Начать тест</button></div><p class="hint" id="tinfo"></p></div>
+<div id="tgame" hidden><div class="stat"><span id="t1"></span><span id="t2"></span></div><div class="bar"><i id="tb"></i></div><div class="tq" id="tq"></div><div id="topts"></div><button class="nx" id="tnext" hidden>Дальше</button></div>
+<div id="tres" hidden></div>
+</section>
+</main>
+<script>
+const RAW=`Движение|Путь без ускорения|S = ϑ·t|S — путь (м), ϑ — скорость (м/с), t — время (с)
+Движение|Путь с ускорением|S = ϑ₀·t + a·t²/2|ϑ₀ — начальная скорость, a — ускорение (м/с²)
+Движение|Скорость при ускорении|ϑ = ϑ₀ + a·t|
+Движение|Ускорение|a = (ϑ − ϑ₀)/t|
+Движение|Время свободного падения|t_п = √(2h/g)|h — высота (м), g = 9,8 м/с² (в задачах 10)
+Движение|Средняя скорость|⟨ϑ⟩ = (S₁+S₂+…)/(t₁+t₂+…)|
+Движение|Угловая скорость|ω = ϑ/R|ω — рад/с, R — радиус окружности (м)
+Движение|Центростремительное ускорение|a_ц = ϑ²/R|
+Движение|Период вращения|T = 2π/ω|T — период (с)
+Движение|Частота вращения|ν = 1/T|ν — частота (Гц)
+Масса и вес|Плотность|ρ = m/V|ρ — кг/м³, m — масса (кг), V — объём (м³)
+Масса и вес|Сила тяжести|F_т = m·g|
+Масса и вес|Вес и сила реакции опоры|P = F_т ; без наклона: N = P = F_т|N — сила реакции опоры (Н)
+Давление|Давление|p = F/S|p — Па, F — сила (Н), S — площадь (м²)
+Давление|Давление жидкости|p_ж = ρ_ж·g·h|h — глубина (м)
+Давление|Сообщающиеся сосуды / поршни|p₁ = p₂ ; F₁/F₂ = S₁/S₂ ; ΔV₁ = ΔV₂|
+Силы|Второй закон Ньютона|F₁ + F₂ + … = m·a|сумма сил — векторная
+Силы|Сила упругости|F_упр = k·Δx|k — жёсткость (Н/м), Δx — удлинение (м)
+Силы|Сила Архимеда|F_А = ρ_ж·g·V_т.п.в.|V_т.п.в. — объём тела под водой
+Силы|Сила трения|F_тр = μ·N|μ — коэффициент трения
+Силы|Закон всемирного тяготения|F_гр = G·m₁·m₂/L²|G = 6,67·10⁻¹¹, L — расстояние между центрами тел
+Силы|Сила при движении по окружности|F_ц = a_ц·m|
+Импульс|Импульс тела|p = m·ϑ|p — кг·м/с
+Импульс|Закон сохранения импульса|p₁ + p₂ + … = p₁′ + p₂′ + … ; если тела соединились: p₁ + p₂ = p_общ|векторная сумма
+Импульс|Изменение импульса|Δp = F·Δt|
+Импульс|Момент силы|M = F·l|M — Н·м, l — плечо силы (м)
+Работа и энергия|Работа|A = F·S ; A = P·t ; A = ΔE|A — Дж
+Работа и энергия|Мощность|P = A/t ; P = F·ϑ|P — Вт
+Работа и энергия|КПД|η = A_полезная/A_совершённая·100% ; η = P_полезная/P_совершённая·100%|
+Работа и энергия|Кинетическая энергия|E_к = m·ϑ²/2|
+Работа и энергия|Потенциальная энергия|E_п = m·g·h|
+Работа и энергия|Механическая энергия|E_м = E_к + E_п|
+Работа и энергия|Энергия пружины|E_пруж = k·(Δx)²/2|
+Тепловые явления|Нагревание / охлаждение|Q = c·m·Δt|c — удельная теплоёмкость Дж/(кг·К)
+Тепловые явления|Плавление / замерзание|Q = λ·m|λ — удельная теплота плавления (Дж/кг)
+Тепловые явления|Кипение / конденсация|Q = L·m|L — удельная теплота парообразования (Дж/кг)
+Тепловые явления|Сгорание топлива|Q = q·m|q — удельная теплота сгорания (Дж/кг)
+Тепловые явления|Градусы Кельвина|K = °C + 273 ; ΔK = Δ°C|
+Тепловые явления|КПД теплового двигателя|η = A_полезная/Q_нагр·100% ; η = A_полезная/(A_полезная + Q_хол)·100% ; η = (Q_нагр − Q_хол)/Q_нагр·100% ; η = (T_нагр − T_хол)/T_нагр·100%|T — в Кельвинах
+МКТ|Количество вещества|ν = m/M ; ν = N/N_А ; N = ν·N_А|ν — моль, M — молярная масса (кг/моль), N_А = 6,02·10²³
+МКТ|Молярная масса|M = m/ν ; M = m₀·N_А|
+МКТ|Масса молекулы|m₀ = M/N_А ; m₀ = m/N|
+МКТ|Концентрация молекул|n = N/V|n — 1/м³
+МКТ|Плотность газа|ρ = m₀·n ; ρ = p·M/(R·T)|R = 8,314 Дж/(моль·К)
+МКТ|Основное уравнение МКТ|p = ⅓·m₀·n·⟨ϑ⟩² ; p = ⅔·n·⟨E⟩ ; p = ⅓·ρ·⟨ϑ⟩² ; p = n·k·T|k = 1,38·10⁻²³ Дж/К
+МКТ|Средняя скорость молекул|⟨ϑ⟩ = √(3p/(m₀·n)) ; ⟨ϑ⟩ = √(3k·T/m₀)|
+МКТ|Средняя кинетическая энергия молекул|⟨E⟩ = 3/2·k·T ; ⟨E⟩ = m₀·⟨ϑ⟩²/2|
+МКТ|Внутренняя энергия газа|U = N·⟨E⟩ ; одноатомный: U = 3/2·p·V ; двухатомный: U = 5/2·p·V|
+Газы и термодинамика|Уравнение Менделеева — Клапейрона|p·V = ν·R·T|
+Газы и термодинамика|Газовый закон|p₁·V₁/T₁ = p₂·V₂/T₂ = const|
+Газы и термодинамика|Первый закон термодинамики|Q = ΔU + A_газа|
+Газы и термодинамика|Изменение внутренней энергии|ΔU = 3/2·p·ΔV ; ΔU = 3/2·ν·R·ΔT ; ΔU = 3/2·(p₂·V₂ − p₁·V₁)|
+Газы и термодинамика|Работа газа|A_газа = p·ΔV ; A_газа = ν·R·ΔT ; A_газа = −A_над газом|
+Газы и термодинамика|Изопроцессы|изотермический: T = const, ΔT = 0 ; изобарный: p = const, Δp = 0 ; изохорный: V = const, ΔV = 0 ; адиабатический: Q = 0|
+Влажность|Абсолютная влажность|ρ_пара = m_в.п./V|
+Влажность|Относительная влажность|φ = p_в.п./p_н.в.п.·100% ; φ = ρ_в.п./ρ_н.в.п.·100%|н.в.п. — насыщенный водяной пар
+Электрический ток|Закон Ома для участка цепи|I = U/R|I — А, U — В, R — Ом
+Электрический ток|Сила тока|I = q/Δt|q — заряд (Кл)
+Электрический ток|Сопротивление проводника|R = ρ·l/S|ρ — удельное сопротивление, l — длина, S — сечение
+Электрический ток|Работа тока|A = I·U·t|
+Электрический ток|Мощность тока|P = I·U|
+Электрический ток|Заряд через электроны|q = e·N|e = 1,6·10⁻¹⁹ Кл
+Электрический ток|Закон Ома для полной цепи|I = ε/(R + r)|ε — ЭДС, r — внутреннее сопротивление источника
+Электрический ток|ЭДС источника|ε = A_вн/q|
+Электрический ток|Напряжение на источнике|U = ε − I·r|
+Электрический ток|Мощность источника|P = ε·I|
+Электрический ток|КПД цепи|η = P_внешней/P_полной·100% ; η = R/(R + r)·100%|
+Электрический ток|Последовательное соединение|I_общ = I₁ = I₂ = … ; U_общ = U₁ + U₂ + … ; R_общ = R₁ + R₂ + …|
+Электрический ток|Параллельное соединение|I_общ = I₁ + I₂ + … ; U_общ = U₁ = U₂ = … ; 1/R_общ = 1/R₁ + 1/R₂ + …|
+Электростатика|Закон Кулона|F_к = k·q₁·q₂/(ε·L²)|k = 9·10⁹, ε — диэлектрическая проницаемость
+Электростатика|Энергия взаимодействия зарядов|W_п = k·q₁·q₂/(ε·L)|
+Электростатика|Диэлектрическая проницаемость|ε = E₀/E|E₀ — напряжённость в вакууме
+Электростатика|Напряжённость поля|E = F_к/q ; E = k·q/(ε·L²)|E — Н/Кл
+Электростатика|Потенциал|φ = k·q/(ε·L) ; φ = E·L|φ — Дж/Кл
+Электростатика|Работа поля и напряжение|A = q·U ; U = Δφ|
+Электростатика|Поле в конденсаторе|E = U/d|d — расстояние между обкладками
+Электростатика|Электроёмкость конденсатора|C = ε·ε₀·S/d ; C = q/U|ε₀ = 8,85·10⁻¹² Ф/м
+Электростатика|Энергия и работа в конденсаторе|W = q·U/2 ; A = E·q·d|
+Магнитное поле|Сила Ампера|F_А = B·I·l·sinα|B — магнитная индукция (Тл)
+Магнитное поле|ЭДС в движущемся проводнике|ε = ϑ·B·l|
+Магнитное поле|Сила Лоренца|F_Л = B·q·ϑ·sinα|
+Магнитное поле|Радиус орбиты заряда|r = m·ϑ/(q·B)|
+Магнитное поле|Период обращения заряда|T = 2π·m/(q·B)|
+Магнитное поле|Магнитный поток|Ф = B·S·cosα|Ф — Вб
+Магнитное поле|ЭДС индукции|ε = −ΔФ/Δt|
+Магнитное поле|Заряд при индукции|Δq = ΔФ/R|
+Магнитное поле|Катушка: площадь|S = S₀·N|N — число витков
+Магнитное поле|ЭДС самоиндукции|ε_с = −L·ΔI/Δt|L — индуктивность (Гн)
+Магнитное поле|Энергия катушки|W = L·I²/2|
+Оптика|Закон отражения|α = β|
+Оптика|Закон преломления|n₁·sinα = n₂·sinφ|
+Оптика|Показатель преломления|n = c/ϑ|c — скорость света в вакууме
+Оптика|Предельный угол|sinα_пред = 1/n|
+Оптика|Оптическая сила линзы|D = 1/F|D — дптр, F — фокусное расстояние (м)
+Оптика|Увеличение линзы|Г = h/H ; Г = f/d|
+Оптика|Собирающая линза|1/F = 1/d + 1/f|
+Оптика|Рассеивающая линза|−1/F = 1/d − 1/f|
+Колебания и волны|Циклическая частота|ω = 2π/T|
+Колебания и волны|Фаза колебаний|φ = φ₀ + ω·t|
+Колебания и волны|Гармоническое колебание|x = x_max·sin(ω·t + φ₀)|
+Колебания и волны|Частота колебаний|ν = 1/T ; ν = N/t|
+Колебания и волны|Математический маятник|T = 2π·√(l/g) ; W = m·g·h_макс ; W = m·ϑ_макс²/2|
+Колебания и волны|Пружинный маятник|T = 2π·√(m/k) ; W = k·A²/2 ; W = m·ϑ_макс²/2|A — амплитуда
+Колебания и волны|Колебательный контур|T = 2π·√(L·C)|
+Колебания и волны|Волны|ν = ϑ/λ|λ — длина волны
+Световые явления|Максимум и минимум интерференции|Δ_макс = λ·n ; Δ_мин = λ·(n + ½)|n — порядок
+Световые явления|Дифракционная решётка|λ·n = d·sinα ; d = L/N ; n_макс ≤ d/λ|
+Световые явления|Энергия кванта|E_ф = h·ν|h = 6,626·10⁻³⁴ Дж·с
+Световые явления|Уравнение фотоэффекта|E_ф = A_р.в. + E_k|A_р.в. — работа выхода
+Световые явления|Кинетическая энергия электрона|E_k = m_э·ϑ²/2 ; E_k = U_з·e|U_з — задерживающее напряжение
+Световые явления|Энергия атомного уровня|E_n = −E₁/n²|E₁ = 13,6 эВ
+Световые явления|Излучение атома|E_ф = ΔE_n|
+Световые явления|Красная граница фотоэффекта|ν_кр = A_р.в./h ; ν_кр = c/λ_кр|
+Световые явления|Масса фотона|m_ф = h·ν/c² ; m_ф = h/(λ·c)|
+Ядерная физика|Энергия связи ядра|E_св = ε·(Z + N)|ε — удельная энергия связи
+Ядерная физика|Ядерная реакция|A + a = A′ + a′ ; Z + z = Z′ + z′|сохранение массового и зарядового чисел
+Ядерная физика|Частицы|протон ¹₁p ; нейтрон ¹₀n ; α ⁴₂He ; β⁻ ⁰₋₁e ; β⁺ ⁰₊₁e ; γ ⁰₀γ|
+Ядерная физика|Закон полураспада|N = N₀/2^(t/T) ; m = m₀/2^(t/T)|T — период полураспада`;
+const SUB=/_([^\s=+\-−·/*(),;²%^]+)/g;
+const fs=s=>s.replace(/\^\(([^)]*)\)/g,'<sup>$1</sup>').replace(SUB,'<sub>$1</sub>');
+const PH=[],ph=h=>{PH.push(h);return String.fromCharCode(0xE000+PH.length-1)};
+const ex=s=>s.replace(/[\uE000-\uF8FF]/g,c=>PH[c.charCodeAt(0)-0xE000]);
+const STOP=" ·+−-=*/(),;≤≥%";
+const mc=(s,i)=>{let d=0;for(let k=i;k<s.length;k++){if(s[k]==="(")d++;else if(s[k]===")"&&--d===0)return k}return -1};
+const mo=(s,i)=>{let d=0;for(let k=i;k>=0;k--){if(s[k]===")")d++;else if(s[k]==="("&&--d===0)return k}return -1};
+function R(s){let t=s,k,i;
+while((k=t.indexOf("√("))>=0){const e=mc(t,k+1);if(e<0)break;t=t.slice(0,k)+ph('<span class="sq"><svg class="rs" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13L2 11.5L4.8 20L10 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="rd">'+R(t.slice(k+2,e))+'</span></span>')+t.slice(e+1)}
+t=t.replace(/\^\(([^)]*)\)/g,(m,x)=>ph("<sup>"+fs(x)+"</sup>")).replace(SUB,(m,x)=>ph("<sub>"+x+"</sub>"));
+while((i=t.indexOf("/"))>=0){
+const a=i+1;let b,D;
+if(t[a]==="("){b=mc(t,a);if(b<0)break;D=R(t.slice(a+1,b))}else{b=a;while(b<t.length&&!STOP.includes(t[b]))b++;b--;D=ex(t.slice(a,b+1))}
+let st=i;
+for(;;){const j=st-1;if(j<0)break;let as;
+if(t[j]===")"){as=mo(t,j);if(as<0)break}else{as=j;while(as>=0&&!STOP.includes(t[as]))as--;as++;if(as>j)break}
+st=as;if(st>0&&t[st-1]==="·")st--;else break}
+if(st===i||b<a){t=t.slice(0,i)+ph("/")+t.slice(i+1);continue}
+const n=t.slice(st,i);
+const N=n[0]==="("&&mc(n,0)===n.length-1?R(n.slice(1,-1)):ex(n);
+t=t.slice(0,st)+ph('<span class="fr"><span class="nu">'+N+'</span><span class="de">'+D+'</span></span>')+t.slice(b+1)}
+return ex(t)}
+const fmt=s=>{PH.length=0;return R(s)};
+const C=RAW.split("\n").map((l,i)=>{const [t,n,f,g]=l.split("|");return{id:i,t,n,f:f.split(" ; "),g}});
+const T=[...new Set(C.map(c=>c.t))];
+let sel=new Set(),rev=false,q=[],open=false,known=new Set(),total=0;
+try{known=new Set(JSON.parse(localStorage.getItem("physKnown")||"[]"))}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("physKnown",JSON.stringify([...known]))}catch(e){}};
+const pool=()=>C.filter(c=>!sel.size||sel.has(c.t));
+function build(){const p=pool();total=p.length;q=p.filter(c=>!known.has(c.id));
+for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}saveQ();
+open=false;draw()}
+function chips(){$("topics").innerHTML="";const mk=(t,on,fn)=>{const b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=t;b.onclick=fn;$("topics").append(b)};
+mk("Все темы",!sel.size,()=>{sel.clear();chips();refresh()});
+T.forEach(t=>mk(t,sel.has(t),()=>{sel.has(t)?sel.delete(t):sel.add(t);chips();refresh()}))}
+function draw(){const done=total-q.length;$("pb").style.width=(total?done/total*100:0)+"%";
+$("s1").textContent="Выучено: "+done+" из "+total;$("s2").textContent="Осталось: "+q.length;
+$("mode").textContent=rev?"Режим: формула → название":"Режим: название → формула";
+const el=$("card"),c=q[0];$("yes").disabled=$("no").disabled=!c||!open;
+if(!c){el.innerHTML='<div class="big">🎉 Готово!</div><p class="hint">Все карточки в выбранных темах выучены. Нажмите «Сбросить прогресс», чтобы пройти заново.</p>';return}
+const forms=c.f.map(x=>'<div class="f">'+fmt(x)+'</div>').join("");
+const leg=c.g?'<div class="leg">'+fs(c.g)+'</div>':"";
+const front=rev?forms:'<div class="big">'+c.n+'</div>';
+if(!open){el.innerHTML='<div class="topic">'+c.t+'</div>'+front+'<p class="hint">нажмите, чтобы увидеть ответ</p>'}
+else el.innerHTML='<div class="topic">'+c.t+'</div>'+(rev?'<div class="big">'+c.n+'</div>'+leg:forms+leg)}
+function flip(){if(!q.length||!gate())return;open=!open;draw()}
+function know(){if(!open||!q.length||!gate())return;known.add(q.shift().id);save();saveQ();open=false;draw()}
+function again(){if(!open||!q.length||!gate())return;const c=q.shift();q.splice(Math.min(3,q.length),0,c);saveQ();open=false;draw()}
+$("card").onclick=flip;$("yes").onclick=know;$("no").onclick=again;
+$("mode").onclick=()=>{rev=!rev;open=false;draw()};
+$("reset").onclick=()=>{pool().forEach(c=>known.delete(c.id));save();build()};
+document.onkeydown=e=>{if(page!=="cards")return;if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")know();else if(e.key==="ArrowLeft")again()};
+let tdir="f",page="cards",tq=[],ti=0,ts=0,wr=[],ans=false;
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TP=C.filter(c=>c.n!=="Изопроцессы"&&c.n!=="Частицы");
+const tpool=()=>TP.filter(c=>!sel.size||sel.has(c.t));
+function route(){page=location.hash==="#test"?"test":"cards";$("pg-cards").hidden=page!=="cards";$("pg-test").hidden=page!=="test";$("tab-cards").className=page==="cards"?"on":"";$("tab-test").className=page==="test"?"on":""}
+window.addEventListener("hashchange",route);
+function refresh(){build();resetTest()}
+function resetTest(){$("tsetup").hidden=false;$("tgame").hidden=true;$("tres").hidden=true;$("tinfo").textContent="Доступно вопросов: "+tpool().length}
+const sp=s=>{const i=s.indexOf(" = ");return i<0?["",s]:[s.slice(0,i),s.slice(i+3)]};
+const DUP=new Set(TP.map(c=>c.f[0]).filter((f,i,a)=>a.indexOf(f)!==i));
+const key=(c,d)=>d==="n"?c.n:sp(c.f[0])[1];
+const ok=(c,x,d)=>d==="n"?x.f[0]!==c.f[0]:!(sp(x.f[0])[0]===sp(c.f[0])[0]&&x.n.split(" ")[0]===c.n.split(" ")[0]);
+function opts(c,dir){const used=new Set([key(c,dir)]),r=[];const add=(arr,k)=>{for(const x of sh(arr.slice())){if(r.length>=k)break;if(ok(c,x,dir)&&!used.has(key(x,dir))){used.add(key(x,dir));r.push(x)}}};add(TP.filter(x=>x.t===c.t&&x!==c),2);add(TP.filter(x=>x.t!==c.t),3);return sh([c,...r])}
+function startTest(list){tq=list;ti=0;ts=0;wr=[];$("tsetup").hidden=true;$("tres").hidden=true;$("tgame").hidden=false;tshow()}
+$("tstart").onclick=()=>{const p=sh(tpool());if(!p.length)return;tdir=$("tm").value;const n=+$("tn").value;startTest(n?p.slice(0,n):p)};
+function tshow(){ans=true;setTimeout(()=>{ans=false},450);if(document.activeElement)document.activeElement.blur();const c=tq[ti];let dir=tdir==="mix"?(Math.random()<.5?"f":"n"):tdir;if(dir==="n"&&DUP.has(c.f[0]))dir="f";$("t1").textContent="Вопрос "+(ti+1)+" из "+tq.length;$("t2").textContent="Верно: "+ts;$("tb").style.width=ti/tq.length*100+"%";
+$("tq").innerHTML=dir==="f"?'<div class="topic">'+c.t+'</div><div class="big">'+c.n+'</div><div class="f">'+fmt(sp(c.f[0])[0])+' = ?</div><p class="hint">Выберите правую часть формулы</p>':'<div class="topic">'+c.t+'</div><div class="f">'+fmt(c.f[0])+'</div><p class="hint">Чья это формула?</p>';
+const box=$("topts"),os=opts(c,dir);box.innerHTML="";$("tnext").hidden=true;
+os.forEach(o=>{const b=document.createElement("button");b.className="opt";b.innerHTML=dir==="f"?fmt(sp(o.f[0])[1]):o.n;b.onclick=()=>{if(ans)return;ans=true;if(o===c)ts++;else{b.classList.add("bad");wr.push(c)}[...box.children].forEach((x,i)=>{if(os[i]===c)x.classList.add("ok")});$("t2").textContent="Верно: "+ts;$("tnext").textContent=ti+1<tq.length?"Дальше":"Показать результат";$("tnext").hidden=false};box.append(b)})}
+$("tnext").onclick=()=>{ti++;ti<tq.length?tshow():tfinish()};
+function tfinish(){$("tgame").hidden=true;const r=$("tres");r.hidden=false;const pc=Math.round(ts/tq.length*100);
+r.innerHTML='<div class="tq"><div class="big">'+ts+' из '+tq.length+' ('+pc+'%)</div><p class="hint">'+(pc>=90?'Отлично!':pc>=60?'Неплохо, осталось подтянуть ошибки.':'Стоит ещё потренироваться на карточках.')+'</p></div>'+(wr.length?'<p class="hint">Ошибки:</p>'+wr.map(c=>'<div class="wl"><b>'+c.n+'</b><div class="f">'+c.f.map(fmt).join('<br>')+'</div></div>').join(''):'')+'<div class="act" style="margin-top:12px">'+(wr.length?'<button id="tretry" style="background:var(--no)">Повторить ошибки</button>':'')+'<button id="tagain" style="background:var(--ac)">Новый тест</button></div>';
+if(wr.length)$("tretry").onclick=()=>startTest(sh(wr.slice()));$("tagain").onclick=resetTest}
+let last=0;const gate=()=>{const n=Date.now();if(n-last<350)return false;last=n;return true};
+function saveQ(){try{localStorage.setItem("physQ",JSON.stringify({s:[...sel],q:q.map(c=>c.id)}))}catch(e){}}
+function loadQ(){try{const o=JSON.parse(localStorage.getItem("physQ")||"null");if(!o||!Array.isArray(o.q))return false;sel=new Set((o.s||[]).filter(t=>T.includes(t)));const m=new Map(pool().map(c=>[c.id,c]));q=o.q.filter(i=>m.has(i)&&!known.has(i)).map(i=>m.get(i));total=m.size;open=false;return total>0}catch(e){return false}}
+if(loadQ())draw();else build();chips();resetTest();route();
+</script></body></html>
